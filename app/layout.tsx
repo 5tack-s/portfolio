@@ -27,7 +27,7 @@ export default async function RootLayout({
     saved === 'en' || saved === 'pt-BR'
     ? saved
     : country === 'BR'
-      ? 'pt-br'
+      ? 'pt-BR'
       : 'en' 
 
   return (
