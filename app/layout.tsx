@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { LanguageProvider } from "./components/languageProvider";
+import { headers, cookies } from "next/headers";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -11,16 +13,30 @@ export const metadata: Metadata = {
   description: "Home",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const country = (await headers()).get('x-vercel-ip-country')
+  const saved = (await cookies()).get('locale')?.value
+
+  const locale = 
+  
+    saved === 'en' || saved === 'pt-BR'
+    ? saved
+    : country === 'BR'
+      ? 'pt-br'
+      : 'en' 
+
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
+    <html lang={locale} className={cn("font-sans", inter.variable)}>
+      <LanguageProvider initialLocale="en">
       <body>
         {children}
       </body>
+      </LanguageProvider>
     </html>
   );
 }

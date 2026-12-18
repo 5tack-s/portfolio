@@ -5,8 +5,12 @@ import Typewriter from "typewriter-effect";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 
+import { useLanguage } from "./components/languageProvider";
+
 export default function Home() {
-    const pt = "Olá, me chamo Nelson!";
+    const {t, locale, setLocale} = useLanguage()
+
+    const pt = t.hero.greeting;
     const year = new Date().getFullYear();
 
     return (
@@ -14,13 +18,25 @@ export default function Home() {
 
             <header className="flex items-center justify-between gap-4 py-4">
 
+                <button
+                onClick={()=>{
+
+                    setLocale(locale == "en" ? "pt-BR" : "en")
+                }}
+                className="cursor-pointer"
+                >
+                
+                {(locale == "en") ? "Português" : "English"}
+
+                </button>
+
                 <nav className="flex gap-5 text-sm text-neutral-400">
                     <a href="#inicio" className="hover:text-white">
-                        Início
+                        {t.navigation.home}
                     </a>
 
                     <a href="#projetos" className="hover:text-white">
-                        Projetos
+                        {t.navigation.projects}
                     </a>
                 </nav>
 
@@ -45,13 +61,11 @@ export default function Home() {
                 </div>
 
                 <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">
-                    Desenvolvimento de Software.
+                    {t.hero.title}
                 </h1>
 
                 <p className="max-w-2xl text-base text-neutral-400">
-                    Estudante de Engenharia de Software e Técnico em
-                    Informática. Desenvolvo projetos em backend, sistemas
-                    Linux e aplicações multiplataforma.
+                    {t.hero.description}                    
                 </p>
 
                 <div className="flex items-center gap-5">
@@ -83,7 +97,7 @@ export default function Home() {
             <section id="projetos" className="flex flex-col gap-5">
 
                 <h2 className="text-2xl font-semibold">
-                    Meus Projetos
+                    {t.projects.title}
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -106,8 +120,7 @@ export default function Home() {
                         </h3>
 
                         <p className="text-sm text-neutral-400">
-                            Explorador multiplataforma de arquivos remotos
-                            via SFTP.
+                            {t.projects.sshFileExplorer.description}
                         </p>
 
                         <p className="text-xs text-neutral-400">
@@ -121,7 +134,7 @@ export default function Home() {
                             className="mt-auto flex items-center gap-2 text-sm hover:text-red-500 transition-colors"
                         >
                             <FaGithub />
-                            Visualizar repositório
+                            {t.projects.viewRepository}
                         </a>
 
                     </article>
@@ -143,12 +156,11 @@ export default function Home() {
                         </h3>
 
                         <p className="text-xs text-neutral-400">
-                            Em desenvolvimento
+                            {t.projects.commerce.status}
                         </p>
 
                         <p className="text-sm text-neutral-400">
-                            API backend com autenticação por sessão e
-                            persistência de dados.
+                            {t.projects.commerce.description}
                         </p>
 
                         <p className="text-xs text-neutral-400">
@@ -162,7 +174,7 @@ export default function Home() {
                             className="mt-auto flex items-center gap-2 text-sm hover:text-red-500 transition-colors"
                         >
                             <FaGithub />
-                            Visualizar repositório
+                            {t.projects.viewRepository}
                         </a>
 
                     </article>
@@ -184,8 +196,7 @@ export default function Home() {
                         </h3>
 
                         <p className="text-sm text-neutral-400">
-                            Controle de acesso e auditoria de operações
-                            BPF no kernel Linux.
+                            {t.projects.libbpfExp.description}
                         </p>
 
                         <p className="text-xs text-neutral-400">
@@ -199,7 +210,7 @@ export default function Home() {
                             className="mt-auto flex items-center gap-2 text-sm hover:text-red-500 transition-colors"
                         >
                             <FaGithub />
-                            Visualizar repositório
+                            {t.projects.viewRepository}
                         </a>
 
                     </article>
@@ -221,8 +232,7 @@ export default function Home() {
                         </h3>
 
                         <p className="text-sm text-neutral-400">
-                            Jogo 2D com compilação nativa e para navegador
-                            via WebAssembly.
+                            {t.projects.knightGame.description}
                         </p>
 
                         <p className="text-xs text-neutral-400">
@@ -236,7 +246,7 @@ export default function Home() {
                             className="mt-auto flex items-center gap-2 text-sm hover:text-red-500 transition-colors"
                         >
                             <FaGithub />
-                            Visualizar repositório
+                            {t.projects.viewRepository}
                         </a>
 
                     </article>
@@ -246,7 +256,7 @@ export default function Home() {
             </section>
 
             <footer className="border-t border-[#666666] py-5 text-center text-sm text-neutral-400">
-                Nelson Lucas de Souza Martins &copy; {year}
+                Nelson Lucas &copy; {year}
             </footer>
 
         </div>
