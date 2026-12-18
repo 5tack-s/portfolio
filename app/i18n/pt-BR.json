@@ -9,32 +9,23 @@
   "hero": {
     "greeting": "Olá, me chamo Nelson",
     "title": "Desenvolvimento de Software.",
-    "description": "Estudante de Engenharia de Software e Técnico em Informática. Desenvolvo projetos em backend, sistemas Linux e aplicações multiplataforma."
+    "description": "Estudante de Engenharia de Software e Técnico em Informática. Desenvolvo projetos em backend, sistemas para Linux e aplicações multiplataforma."
   },
   "projects": {
     "title": "Meus Projetos",
     "viewRepository": "Visualizar repositório",
     "sshFileExplorer": {
-      "name": "SSH File Explorer",
       "description": "Explorador multiplataforma de arquivos remotos via SFTP."
     },
     "commerce": {
-      "name": "Commerce",
       "status": "Em desenvolvimento",
       "description": "API backend com autenticação por sessão e persistência de dados."
     },
     "libbpfExp": {
-      "name": "libbpf-exp",
       "description": "Controle de acesso e auditoria de operações BPF no kernel Linux."
     },
     "knightGame": {
-      "name": "Knight Game",
       "description": "Jogo 2D com compilação nativa e para navegador via WebAssembly."
     }
-  },
-  "language": {
-    "label": "Alterar idioma",
-    "english": "English",
-    "portuguese": "Português (Brasil)"
   }
 }

@@ -9,32 +9,23 @@
   "hero": {
     "greeting": "Hi, I'm Nelson",
     "title": "Software Development.",
-    "description": "Software Engineering student and IT technician. I develop backend, Linux systems, and cross-platform applications."
+    "description": "Software Engineering student and IT technician. I develop backend services, cross-platform applications, and explore Linux systems programming."
   },
   "projects": {
     "title": "My Projects",
     "viewRepository": "View repository",
     "sshFileExplorer": {
-      "name": "SSH File Explorer",
       "description": "Cross-platform remote file explorer using SFTP."
     },
     "commerce": {
-      "name": "Commerce",
       "status": "In development",
       "description": "Backend API with session-based authentication and data persistence."
     },
     "libbpfExp": {
-      "name": "libbpf-exp",
       "description": "Access control and auditing of BPF operations in the Linux kernel."
     },
     "knightGame": {
-      "name": "Knight Game",
       "description": "2D game that builds natively and for the browser via WebAssembly."
     }
-  },
-  "language": {
-    "label": "Change language",
-    "english": "English",
-    "portuguese": "Português (Brasil)"
   }
 }
