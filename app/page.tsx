@@ -54,9 +54,10 @@ export default function Home() {
 
                 <div className="text-sm text-neutral-400">
                     <Typewriter
-                        onInit={(typewriter) => {
-                            typewriter.typeString(pt).start();
-                        }}
+                      key={locale}
+                      onInit={(typewriter) => {
+                        typewriter.typeString(t.hero.greeting).start();
+                      }}
                     />
                 </div>
 
