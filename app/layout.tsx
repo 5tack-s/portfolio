@@ -32,7 +32,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={cn("font-sans", inter.variable)}>
-      <LanguageProvider initialLocale="en">
+      <LanguageProvider initialLocale={locale}>
       <body>
         {children}
       </body>
