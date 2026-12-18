@@ -172,7 +172,7 @@ export default function Home() {
                         <div className="relative aspect-video overflow-hidden rounded-lg bg-[#141414]">
                             <Image
                                 src="/images/libbpf-exp.png"
-                                alt="BPF Access Control & Auditor"
+                                alt="libbpf-exp"
                                 fill
                                 sizes="(min-width: 1024px) 438px, (min-width: 768px) 50vw, 100vw"
                                 className="object-contain"
@@ -180,7 +180,7 @@ export default function Home() {
                         </div>
 
                         <h3 className="text-xl font-semibold">
-                            BPF Access Control & Auditor
+                            libbpf-exp
                         </h3>
 
                         <p className="text-sm text-neutral-400">
